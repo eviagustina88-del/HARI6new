@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAT TKA Bahasa Indonesia SD - Asisten Tryout TKA</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f1f5f9;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --bg: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #1e40af);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .badge-header {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+        }
+
+        .timer-box {
+            background: white;
+            color: var(--primary-dark);
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            font-variant-numeric: tabular-nums;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .timer-box.danger {
+            background: #fee2e2;
+            color: var(--danger);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Halaman Awal */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .login-card {
+            max-width: 550px;
+            margin: 2rem auto;
+        }
+
+        .login-card h2 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .login-card p {
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .info-box ul {
+            margin-left: 1.25rem;
+            margin-top: 0.4rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        /* Layout Ujian */
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 850px) {
+            .exam-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .q-badge {
+            background: #dbeafe;
+            color: var(--primary-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .reading-passage {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #3b82f6;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.98rem;
+            white-space: pre-line;
+        }
+
+        .reading-passage h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Opsi Pilihan Ganda & MCMA */
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .option-item:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .option-item.selected {
+            background: #eff6ff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1px var(--primary);
+        }
+
+        .option-item input {
+            margin-top: 0.25rem;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        /* Tabel Kategori */
+        .cat-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+
+        .cat-table th, .cat-table td {
+            border: 1px solid var(--border);
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        .cat-table th {
+            background: var(--secondary);
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .cat-table td.radio-cell {
+            text-align: center;
+            width: 120px;
+        }
+
+        .cat-table input[type="radio"] {
+            transform: scale(1.25);
+            cursor: pointer;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--secondary);
+        }
+
+        /* Sidebar Nomor Soal */
+        .sidebar h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .num-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .num-btn {
+            padding: 0.6rem 0;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .num-btn:hover {
+            background: var(--secondary);
+        }
+
+        .num-btn.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.3);
+        }
+
+        .num-btn.answered {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        /* Halaman Hasil */
+        .result-header {
+            text-align: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #1e40af);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 1rem auto;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+        }
+
+        .score-circle span.val {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .score-circle span.lbl {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .save-status {
+            display: inline-block;
+            margin-top: 0.75rem;
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: #eff6ff;
+            color: var(--primary-dark);
+        }
+
+        .save-status.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .save-status.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: var(--secondary);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+        }
+
+        .review-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            background: white;
+        }
+
+        .review-item.correct {
+            border-left: 5px solid var(--success);
+        }
+
+        .review-item.wrong {
+            border-left: 5px solid var(--danger);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-badge.correct {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-badge.wrong {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .pembahasan-box {
+            background: #f8fafc;
+            border: 1px dashed #94a3b8;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            margin-top: 0.75rem;
+            font-size: 0.92rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>CAT TKA Bahasa Indonesia SD</h1>
+        <span class="badge-header">Asisten Tryout TKA &bull; 30 Soal &bull; 60 Menit</span>
+    </div>
+    <div id="timerDisplay" class="timer-box hidden">60:00</div>
+</header>
+
+<div class="container">
+    <!-- HALAMAN 1: REGISTRASI PESERTA -->
+    <div id="startScreen" class="card login-card">
+        <h2>Selamat Datang Peserta Ujian</h2>
+        <p>Tes Kemampuan Akademik (TKA) Bahasa Indonesia Jenjang SD/MI/Sederajat</p>
+
+        <div class="info-box">
+            <strong>Petunjuk Pengerjaan:</strong>
+            <ul>
+                <li>Jumlah soal sebanyak <strong>30 soal</strong> (PG Sederhana, PG Kompleks MCMA, dan PG Kompleks Kategori).</li>
+                <li>Durasi pengerjaan adalah <strong>60 menit</strong>.</li>
+                <li>Skor dan pembahasan lengkap akan ditampilkan otomatis setelah selesai.</li>
+            </ul>
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" required placeholder="Masukkan nama lengkap Anda">
+            </div>
+            <div class="form-group">
+                <label for="tglLahir">Tanggal Lahir</label>
+                <input type="date" id="tglLahir" required>
+            </div>
+            <div class="form-group">
+                <label for="sekolah">Asal Sekolah</label>
+                <input type="text" id="sekolah" required placeholder="Contoh: SDN Negeri 1 Ngoro">
+            </div>
+            <button type="submit" class="btn btn-primary">Mulai Ujian Sekarang</button>
+        </form>
+    </div>
+
+    <!-- HALAMAN 2: ANTARMUKA UJIAN CAT -->
+    <div id="examScreen" class="exam-layout hidden">
+        <div class="card">
+            <div class="question-meta">
+                <strong id="qNumberLabel">Soal 1 dari 30</strong>
+                <span id="qTypeBadge" class="q-badge">Pilihan Ganda</span>
+            </div>
+
+            <div id="passageContainer" class="reading-passage"></div>
+            <div id="questionText" class="question-text"></div>
+            <div id="optionsContainer"></div>
+
+            <div class="nav-buttons">
+                <button id="prevBtn" class="btn btn-outline" onclick="changeQuestion(-1)">&larr; Sebelumnya</button>
+                <button id="nextBtn" class="btn btn-primary" style="width:auto;" onclick="changeQuestion(1)">Selanjutnya &rarr;</button>
+            </div>
+        </div>
+
+        <div class="card sidebar">
+            <h3>Daftar Nomor Soal</h3>
+            <div id="questionGrid" class="num-grid"></div>
+            <button class="btn btn-success" style="width:100%;" onclick="confirmFinish()">Selesai & Lihat Nilai</button>
+            <p style="font-size: 0.8rem; color: var(--muted); margin-top: 0.75rem; text-align: center;">
+                Hijau = Sudah dijawab<br>Putih = Belum dijawab
+            </p>
+        </div>
+    </div>
+
+    <!-- HALAMAN 3: HASIL & PEMBAHASAN -->
+    <div id="resultScreen" class="card hidden">
+        <div class="result-header">
+            <h2>Hasil Evaluasi Ujian TKA</h2>
+            <p id="studentSummary" style="color: var(--muted); margin-top: 0.25rem;"></p>
+            <div class="score-circle">
+                <span class="val" id="finalScore">0</span>
+                <span class="lbl">SKOR AKHIR</span>
+            </div>
+            <div id="saveStatus" class="save-status">Sedang menyimpan hasil ke server...</div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span style="font-size:0.85rem; color:var(--muted);">Jawaban Benar</span>
+                <strong id="totalCorrect" style="color: var(--success);">0</strong>
+            </div>
+            <div class="stat-box">
+                <span style="font-size:0.85rem; color:var(--muted);">Jawaban Salah / Kosong</span>
+                <strong id="totalWrong" style="color: var(--danger);">0</strong>
+            </div>
+            <div class="stat-box">
+                <span style="font-size:0.85rem; color:var(--muted);">Status</span>
+                <strong id="statusKelulusan">-</strong>
+            </div>
+        </div>
+
+        <h3 style="margin-bottom: 1rem;">Kunci Jawaban & Pembahasan Lengkap</h3>
+        <div id="reviewContainer"></div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <button class="btn btn-primary" style="width: auto;" onclick="location.reload()">Ulangi Ujian</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ================= KONFIGURASI GOOGLE SHEETS =================
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyyQTS_3PS2RGtSyysTm0qsSXZY2nc6V9YudGxN2WqAL83C5hHYQJve4dSM4neIx-zf/exec";
+
+// ================= DATA TEKS BACAAN (150-200 KATA) =================
+const passages = {
+    kucing: {
+        title: "Teks: Petualangan si Kucing Oren",
+        text: `Di sebuah desa kecil, hiduplah seekor kucing berwarna oranye bernama Oren. Ia dikenal sebagai kucing yang sangat pemberani dan suka bertualang. Suatu pagi yang cerah, Oren mendengar kabar dari seekor burung pipit bahwa ada sebuah "Harta Karun Legendaris" di puncak Bukit Sunyi. Harta itu konon adalah setandan pisang emas yang bisa membuat siapa pun yang memakannya menjadi bijaksana.
+
+Tanpa ragu, Oren memulai perjalanannya. Di tengah hutan, ia bertemu dengan Kura-Kura yang sedang kesulitan menyeberangi sungai kecil. Oren tidak segan menolongnya dengan mencari jembatan dari sebatang kayu. Sebagai balas budi, Kura-Kura memberinya sebuah cangkang kosong yang kuat. "Ini bisa melindungimu," kata Kura-Kura.
+
+Perjalanan Oren berlanjut. Ia harus melewati padang ilalang yang tinggi. Tiba-tiba, seekor ular mendesis di hadapannya. Oren teringat cangkang pemberian Kura-Kura. Ia segera masuk ke dalamnya. Ular itu kebingungan dan akhirnya pergi. Setelah aman, Oren melanjutkan perjalanan dan akhirnya tiba di puncak Bukit Sunyi. Ia menemukan pisang emas itu dan membaginya dengan teman-teman di desa. Ia sadar, kebijaksanaan sejati adalah mau menolong sesama.`
+    },
+    air: {
+        title: "Teks: Manfaat Air Putih untuk Tubuh",
+        text: `Air putih adalah minuman yang sangat penting bagi kesehatan tubuh kita. Sekitar 60% dari berat badan manusia terdiri dari air. Oleh karena itu, memenuhi kebutuhan cairan setiap hari adalah sebuah keharusan. Kekurangan cairan atau dehidrasi dapat menyebabkan tubuh menjadi lemas, sulit berkonsentrasi, dan sakit kepala.
+
+Ada banyak manfaat meminum air putih yang cukup. Pertama, air membantu melancarkan sistem pencernaan. Air membantu memecah makanan sehingga nutrisinya dapat diserap oleh tubuh dengan baik. Kedua, air menjaga suhu tubuh tetap normal. Saat cuaca panas atau setelah berolahraga, tubuh mengeluarkan keringat untuk mendinginkan diri. Keringat tersebut sebagian besar terdiri dari air.
+
+Selain itu, air putih juga berfungsi untuk mengeluarkan racun dari dalam tubuh melalui urine dan keringat. Dengan begitu, organ-organ penting seperti ginjal dapat bekerja dengan lebih ringan. Para ahli kesehatan menyarankan kita untuk minum sekitar delapan gelas air putih setiap hari. Jadi, jangan lupa untuk selalu membawa botol minum dan pastikan tubuhmu tidak kekurangan cairan!`
+    },
+    pelangi: {
+        title: "Teks: Puisi Pelangi di Mataku",
+        text: `Karya: Budi Santoso
+
+Setelah hujan reda
+Kulihat lengkung warna di angkasa
+Merah, kuning, juga nila
+Begitu indah memesona
+
+Kau datang tanpa diminta
+Menghias langit sore yang kelabu
+Membawa senyum dan tawa
+Menghapus sedih di hatiku
+
+Oh, pelangi...
+Lukisan Tuhan yang tiada tara
+Kehadiranmu hanya sekejap mata
+Namun, bahagiaku terasa selamanya`
+    },
+    layang: {
+        title: "Teks: Cara Membuat Layang-Layang Sederhana",
+        text: `Layang-layang adalah mainan tradisional yang menyenangkan. Kamu bisa membuatnya sendiri di rumah. Pertama, siapkan bahan-bahan seperti dua bilah bambu tipis (satu lebih panjang, satu lebih pendek), benang, lem, kertas minyak, dan gunting.
+
+Langkah kedua, buat kerangka layang-layang. Letakkan bambu yang lebih pendek melintang di atas bambu yang lebih panjang, membentuk seperti tanda salib. Ikat persilangan bambu itu dengan benang secara kuat. Kemudian, hubungkan setiap ujung bambu dengan benang sehingga membentuk wajik. Kerangka layang-layangmu sudah jadi.
+
+Langkah ketiga, letakkan kerangka di atas kertas minyak. Gambarlah pola di kertas mengikuti bentuk kerangka, tetapi beri jarak sekitar 2 cm di luarnya. Gunting kertas sesuai pola tersebut. Lipat sisa kertas ke bagian dalam menutupi benang kerangka dan rekatkan dengan lem. Pastikan semua sisi menempel dengan kuat.
+
+Terakhir, buatlah lubang kecil di dekat bagian tengah (di atas dan di bawah persilangan bambu) untuk mengikatkan benang utama. Kamu juga bisa menambahkan ekor dari sobekan kain agar layang-layang bisa terbang lebih seimbang. Layang-layangmu siap diterbangkan!`
+    }
+};
+
+// ================= 30 SOAL TKA SESUAI FILE PDF =================
+const questions = [
+    // Teks 1: Petualangan si Kucing Oren (1-8)
+    {
+        passage: "kucing", type: "pg",
+        q: "Siapa yang memberitahu Oren tentang adanya harta karun?",
+        options: ["Kura-Kura", "Seekor ular", "Burung pipit", "Teman-temannya"],
+        answer: 2,
+        exp: "Pada paragraf pertama disebutkan bahwa Oren mendengar kabar dari seekor burung pipit tentang adanya Harta Karun Legendaris."
+    },
+    {
+        passage: "kucing", type: "pg",
+        q: "Di mana lokasi \"Harta Karun Legendaris\" itu berada?",
+        options: ["Di tengah hutan", "Di seberang sungai", "Di padang ilalang", "Di puncak Bukit Sunyi"],
+        answer: 3,
+        exp: "Teks menyebutkan secara tersurat bahwa Harta Karun Legendaris itu berada di puncak Bukit Sunyi."
+    },
+    {
+        passage: "kucing", type: "pg",
+        q: "Benda apa yang diberikan Kura-Kura kepada Oren sebagai balas budi?",
+        options: ["Setandan pisang emas", "Sebatang kayu", "Sebuah cangkang kosong", "Sebuah peta"],
+        answer: 2,
+        exp: "Sebagai balas budi karena telah ditolong menyeberangi sungai, Kura-Kura memberikan sebuah cangkang kosong yang kuat kepada Oren."
+    },
+    {
+        passage: "kucing", type: "mcma",
+        q: "Apa saja rintangan yang dihadapi Oren dalam perjalanannya? (Pilih DUA jawaban yang benar!)",
+        options: ["Menyeberangi sungai kecil", "Dikejar burung pipit", "Bertemu ular di padang ilalang", "Memanjat pohon tinggi"],
+        answer: [0, 2],
+        exp: "Rintangan dalam cerita adalah menyeberangi sungai kecil (membantu Kura-Kura) dan bertemu seekor ular mendesis di padang ilalang."
+    },
+    {
+        passage: "kucing", type: "pg",
+        q: "Berdasarkan teks, apa makna sebenarnya dari kebijaksanaan yang didapat Oren?",
+        options: ["Memiliki kekuatan super", "Mampu menemukan harta karun", "Suka menolong sesama", "Bisa berbicara dengan semua hewan"],
+        answer: 2,
+        exp: "Di akhir cerita ditegaskan bahwa Oren sadar, kebijaksanaan sejati adalah mau menolong sesama."
+    },
+    {
+        passage: "kucing", type: "pg",
+        q: "Ungkapan \"balas budi\" dalam cerita tersebut memiliki arti...",
+        options: ["Balasan berupa perbuatan baik", "Balasan berupa harta", "Keinginan untuk membalas dendam", "Budi pekerti yang luhur"],
+        answer: 0,
+        exp: "Balas budi berarti membalas kebaikan yang pernah diterima dengan perbuatan baik pula."
+    },
+    {
+        passage: "kucing", type: "kategori",
+        q: "Perhatikan pernyataan-pernyataan berikut. Tentukan Sesuai atau Tidak Sesuai berdasarkan isi cerita!",
+        categories: ["Sesuai", "Tidak Sesuai"],
+        statements: [
+            { text: "Oren adalah kucing yang penakut.", answer: 1 },
+            { text: "Oren memakan semua pisang emas sendirian.", answer: 1 },
+            { text: "Cangkang dari Kura-Kura berguna melindungi Oren.", answer: 0 }
+        ],
+        exp: "Oren bersifat pemberani (Tidak Sesuai), ia membagi pisang emas dengan teman-temannya (Tidak Sesuai), dan cangkang Kura-Kura melindunginya dari ular (Sesuai)."
+    },
+    {
+        passage: "kucing", type: "pg",
+        q: "Peristiwa dalam cerita ini mengajarkan kita untuk tidak mudah menyerah dan selalu berbuat baik. Sikap ini relevan dengan kehidupan sehari-hari.",
+        options: ["Benar", "Salah"],
+        answer: 0,
+        exp: "Pernyataan tersebut Benar karena pantang menyerah dan tolong-menolong adalah nilai moral yang sangat relevan dalam kehidupan sehari-hari."
+    },
+
+    // Teks 2: Manfaat Air Putih (9-16)
+    {
+        passage: "air", type: "pg",
+        q: "Berapa persen kandungan air dalam berat badan manusia menurut teks?",
+        options: ["40%", "50%", "60%", "70%"],
+        answer: 2,
+        exp: "Kalimat kedua paragraf pertama menyebutkan: 'Sekitar 60% dari berat badan manusia terdiri dari air.'"
+    },
+    {
+        passage: "air", type: "pg",
+        q: "Apa yang dimaksud dengan dehidrasi berdasarkan teks?",
+        options: ["Kelebihan cairan dalam tubuh", "Kekurangan cairan dalam tubuh", "Suhu tubuh yang normal", "Sistem pencernaan yang lancar"],
+        answer: 1,
+        exp: "Dalam paragraf pertama disebutkan 'Kekurangan cairan atau dehidrasi'."
+    },
+    {
+        passage: "air", type: "mcma",
+        q: "Apa saja manfaat air putih yang disebutkan dalam teks tersebut? (Pilih TIGA jawaban yang benar!)",
+        options: ["Menjaga suhu tubuh", "Menambah berat badan", "Mengeluarkan racun dari tubuh", "Melancarkan pencernaan"],
+        answer: [0, 2, 3],
+        exp: "Manfaat air putih dalam teks adalah melancarkan pencernaan, menjaga suhu tubuh, dan mengeluarkan racun dari tubuh. Menambah berat badan tidak disebutkan."
+    },
+    {
+        passage: "air", type: "pg",
+        q: "Bagaimana cara air putih membantu mengeluarkan racun dari tubuh?",
+        options: ["Melalui penyerapan nutrisi", "Melalui proses pendinginan tubuh", "Melalui urine dan keringat", "Melalui pemecahan makanan"],
+        answer: 2,
+        exp: "Paragraf ketiga menyatakan bahwa air putih mengeluarkan racun dari dalam tubuh melalui urine dan keringat."
+    },
+    {
+        passage: "air", type: "pg",
+        q: "Gagasan utama paragraf kedua adalah...",
+        options: ["Gejala dehidrasi", "Jumlah air yang harus diminum", "Fungsi air bagi organ ginjal", "Manfaat air untuk pencernaan dan suhu tubuh"],
+        answer: 3,
+        exp: "Paragraf kedua membahas manfaat air putih untuk melancarkan sistem pencernaan dan menjaga suhu tubuh tetap normal."
+    },
+    {
+        passage: "air", type: "pg",
+        q: "Kata \"nutrisi\" pada teks memiliki makna yang paling dekat dengan...",
+        options: ["Racun", "Cairan", "Zat gizi", "Makanan"],
+        answer: 2,
+        exp: "Menurut KBBI, nutrisi berarti ilmu tentang gizi atau zat gizi yang diperlukan tubuh."
+    },
+    {
+        passage: "air", type: "kategori",
+        q: "Berdasarkan informasi pada teks, tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+        categories: ["Benar", "Salah"],
+        statements: [
+            { text: "Minum air putih yang cukup dapat membuat kita sulit berkonsentrasi.", answer: 1 },
+            { text: "Ginjal adalah salah satu organ yang terbantu kerjanya oleh air putih.", answer: 0 },
+            { text: "Kita disarankan minum delapan gelas air setiap jam.", answer: 1 }
+        ],
+        exp: "Sulit konsentrasi disebabkan kurang cairan (Salah); ginjal bekerja lebih ringan berkat air putih (Benar); saran minum adalah 8 gelas setiap hari, bukan setiap jam (Salah)."
+    },
+    {
+        passage: "air", type: "pg",
+        q: "Bagan manakah yang paling sesuai untuk menggambarkan informasi pada teks tersebut?",
+        options: [
+            "Pentingnya Air -> Cara Kerja Ginjal -> Gejala Dehidrasi",
+            "Pentingnya Air -> Manfaat Air Putih -> Saran Konsumsi Air",
+            "Manfaat Olahraga -> Fungsi Keringat -> Pentingnya Air",
+            "Jenis Minuman -> Kandungan Gizi -> Manfaat bagi Tubuh"
+        ],
+        answer: 1,
+        exp: "Alur teks dimulai dari pentingnya air (paragraf 1), manfaat air putih (paragraf 2-3), lalu saran konsumsi delapan gelas sehari (akhir paragraf 3)."
+    },
+
+    // Teks 3: Puisi Pelangi di Mataku (17-24)
+    {
+        passage: "pelangi", type: "pg",
+        q: "Kapan pelangi muncul menurut puisi tersebut?",
+        options: ["Sebelum hujan turun", "Saat cuaca mendung", "Setelah hujan reda", "Di malam hari"],
+        answer: 2,
+        exp: "Pada bait pertama baris pertama disebutkan: 'Setelah hujan reda'."
+    },
+    {
+        passage: "pelangi", type: "pg",
+        q: "Apa yang dirasakan penulis saat melihat pelangi?",
+        options: ["Sedih dan kecewa", "Takut dan cemas", "Bahagia dan terpesona", "Biasa saja"],
+        answer: 2,
+        exp: "Penulis menuliskan 'Begitu indah memesona' dan 'Namun, bahagiaku terasa selamanya'."
+    },
+    {
+        passage: "pelangi", type: "pg",
+        q: "Kata \"angkasa\" dalam puisi tersebut merujuk pada...",
+        options: ["Lautan", "Gunung", "Langit", "Bumi"],
+        answer: 2,
+        exp: "Kata 'angkasa' bermakna lapisan udara yang melingkupi bumi atau langit."
+    },
+    {
+        passage: "pelangi", type: "pg",
+        q: "Ungkapan \"lukisan Tuhan yang tiada tara\" memiliki makna...",
+        options: [
+            "Sebuah lukisan yang sangat mahal",
+            "Ciptaan Tuhan yang sangat indah dan tak ada bandingannya",
+            "Gambar pelangi yang dibuat oleh pelukis",
+            "Fenomena alam yang aneh"
+        ],
+        answer: 1,
+        exp: "'Tiada tara' berarti tidak ada bandingannya. Maka ungkapan tersebut bermakna ciptaan Tuhan yang sangat indah tanpa tandingan."
+    },
+    {
+        passage: "pelangi", type: "pg",
+        q: "Mengapa penulis merasa bahagia meski pelangi hanya muncul sekejap?",
+        options: [
+            "Karena pelangi memberinya hadiah",
+            "Karena keindahan pelangi sangat berkesan di hatinya",
+            "Karena ia berhasil memotret pelangi",
+            "Karena teman-temannya juga ikut senang"
+        ],
+        answer: 1,
+        exp: "Keindahan pelangi mampu menghapus sedih di hati penulis sehingga kebahagiaannya terasa selamanya."
+    },
+    {
+        passage: "pelangi", type: "mcma",
+        q: "Perasaan apa saja yang digambarkan dalam puisi tersebut? (Pilih DUA jawaban yang benar!)",
+        options: ["Kekaguman", "Kemarahan", "Kesedihan", "Kegembiraan"],
+        answer: [0, 3],
+        exp: "Puisi menggambarkan kekaguman ('indah memesona', 'tiada tara') dan kegembiraan ('senyum dan tawa', 'bahagiaku')."
+    },
+    {
+        passage: "pelangi", type: "kategori",
+        q: "Tentukan Sesuai atau Tidak Sesuai pernyataan berikut dengan isi puisi!",
+        categories: ["Sesuai", "Tidak Sesuai"],
+        statements: [
+            { text: "Pelangi membuat langit yang kelabu menjadi lebih ceria.", answer: 0 },
+            { text: "Penulis berharap pelangi tidak pernah pergi.", answer: 1 },
+            { text: "Ada tiga warna pelangi yang disebutkan dalam puisi.", answer: 0 }
+        ],
+        exp: "Pelangi menghias langit kelabu membawa senyum (Sesuai); tidak disebutkan harapan agar tak pergi (Tidak Sesuai); warna yang disebut ada tiga: merah, kuning, nila (Sesuai)."
+    },
+    {
+        passage: "pelangi", type: "pg",
+        q: "Apa respons emosional yang ingin ditimbulkan penulis kepada pembaca?",
+        options: [
+            "Rasa takut terhadap hujan",
+            "Rasa syukur dan kagum terhadap keindahan alam",
+            "Rasa ingin tahu tentang proses terjadinya pelangi",
+            "Rasa sedih karena pelangi cepat menghilang"
+        ],
+        answer: 1,
+        exp: "Dengan menyebut pelangi sebagai 'Lukisan Tuhan yang tiada tara', penulis mengajak pembaca untuk kagum dan bersyukur atas keindahan alam."
+    },
+
+    // Teks 4: Layang-Layang (25-30)
+    {
+        passage: "layang", type: "pg",
+        q: "Apa bahan utama untuk membuat kerangka layang-layang?",
+        options: ["Kertas minyak dan lem", "Benang dan gunting", "Dua bilah bambu tipis", "Sobekan kain"],
+        answer: 2,
+        exp: "Bahan utama pembuat kerangka adalah dua bilah bambu tipis (satu lebih panjang, satu lebih pendek)."
+    },
+    {
+        passage: "layang", type: "pg",
+        q: "Bagaimana bentuk kerangka layang-layang yang telah dihubungkan dengan benang?",
+        options: ["Lingkaran", "Persegi", "Segitiga", "Wajik"],
+        answer: 3,
+        exp: "Paragraf kedua menyebutkan: 'hubungkan setiap ujung bambu dengan benang sehingga membentuk wajik.'"
+    },
+    {
+        passage: "layang", type: "pg",
+        q: "Mengapa kita harus memberi jarak saat menggambar pola di kertas minyak?",
+        options: [
+            "Agar layang-layang lebih besar",
+            "Untuk dilipat dan direkatkan pada kerangka",
+            "Agar lebih mudah digunting",
+            "Supaya ada sisa kertas"
+        ],
+        answer: 1,
+        exp: "Jarak sekitar 2 cm digunakan untuk melipat sisa kertas ke bagian dalam menutupi benang kerangka dan direkatkan dengan lem."
+    },
+    {
+        passage: "layang", type: "pg",
+        q: "Apa fungsi ekor pada layang-layang menurut teks?",
+        options: [
+            "Agar terlihat lebih indah",
+            "Agar bisa terbang lebih tinggi",
+            "Agar bisa terbang lebih seimbang",
+            "Agar mengeluarkan suara saat terbang"
+        ],
+        answer: 2,
+        exp: "Pada paragraf terakhir tertulis: 'agar layang-layang bisa terbang lebih seimbang.'"
+    },
+    {
+        passage: "layang", type: "pg",
+        q: "Kata \"melintang\" pada kalimat \"Letakkan bambu yang lebih pendek melintang di atas bambu yang lebih panjang\" memiliki arti...",
+        options: ["Sejajar", "Miring", "Tegak lurus", "Berpotongan secara horizontal"],
+        answer: 3,
+        exp: "Dalam konteks kerangka salib layang-layang, melintang berarti diletakkan memotong secara horizontal (mendatar) di atas bambu vertikal."
+    },
+    {
+        passage: "layang", type: "pg",
+        q: "Urutan langkah pembuatan layang-layang yang benar adalah...",
+        options: [
+            "Menyiapkan bahan -> Memasang kertas -> Membuat kerangka -> Menambah ekor",
+            "Menyiapkan bahan -> Membuat kerangka -> Memasang kertas -> Mengikat benang utama",
+            "Membuat kerangka -> Menyiapkan bahan -> Memasang kertas -> Mengikat benang utama",
+            "Memasang kertas -> Membuat kerangka -> Menyiapkan bahan -> Menambah ekor"
+        ],
+        answer: 1,
+        exp: "Urutan prosedur yang benar adalah: (1) menyiapkan bahan, (2) membuat kerangka, (3) memasang kertas minyak, dan (4) mengikat benang utama."
+    }
+];
+
+// ================= STATE APLIKASI =================
+let currentIndex = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let timeRemaining = 60 * 60; // 60 menit
+let timerInterval = null;
+let studentData = { nama: "", tglLahir: "", sekolah: "" };
+
+// ================= INISIALISASI =================
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    studentData.nama = document.getElementById("nama").value.trim();
+    studentData.tglLahir = document.getElementById("tglLahir").value;
+    studentData.sekolah = document.getElementById("sekolah").value.trim();
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("examScreen").classList.remove("hidden");
+    document.getElementById("timerDisplay").classList.remove("hidden");
+
+    initGrid();
+    renderQuestion();
+    startTimer();
+});
+
+function startTimer() {
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+        timeRemaining--;
+        updateTimerDisplay();
+        if (timeRemaining <= 300) {
+            document.getElementById("timerDisplay").classList.add("danger");
+        }
+        if (timeRemaining <= 0) {
+            clearInterval(timerInterval);
+            alert("Waktu ujian telah habis! Jawaban Anda akan dikumpulkan secara otomatis.");
+            finishExam();
+        }
+    }, 1000);
+}
+
+function updateTimerDisplay() {
+    const mins = Math.floor(timeRemaining / 60);
+    const secs = timeRemaining % 60;
+    document.getElementById("timerDisplay").textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function initGrid() {
+    const grid = document.getElementById("questionGrid");
+    grid.innerHTML = "";
+    questions.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "num-btn";
+        btn.textContent = idx + 1;
+        btn.onclick = () => { currentIndex = idx; renderQuestion(); };
+        grid.appendChild(btn);
+    });
+}
+
+function updateGridStyles() {
+    const btns = document.querySelectorAll(".num-btn");
+    btns.forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === currentIndex);
+        btn.classList.toggle("answered", isAnswered(idx));
+    });
+}
+
+function isAnswered(idx) {
+    const ans = userAnswers[idx];
+    const q = questions[idx];
+    if (ans === null) return false;
+    if (q.type === "pg") return ans !== null;
+    if (q.type === "mcma") return Array.isArray(ans) && ans.length > 0;
+    if (q.type === "kategori") return Array.isArray(ans) && ans.every(v => v !== null);
+    return false;
+}
+
+function renderQuestion() {
+    const q = questions[currentIndex];
+    const p = passages[q.passage];
+
+    document.getElementById("qNumberLabel").textContent = `Soal ${currentIndex + 1} dari ${questions.length}`;
+    
+    const badge = document.getElementById("qTypeBadge");
+    if (q.type === "pg") badge.textContent = "Pilihan Ganda";
+    else if (q.type === "mcma") badge.textContent = "PG Kompleks (MCMA)";
+    else badge.textContent = "PG Kompleks (Kategori)";
+
+    document.getElementById("passageContainer").innerHTML = `<h4>${p.title}</h4><div>${p.text}</div>`;
+    document.getElementById("questionText").textContent = `${currentIndex + 1}. ${q.q}`;
+
+    const optContainer = document.getElementById("optionsContainer");
+    optContainer.innerHTML = "";
+
+    if (q.type === "pg") {
+        q.options.forEach((opt, i) => {
+            const label = document.createElement("label");
+            label.className = `option-item ${userAnswers[currentIndex] === i ? "selected" : ""}`;
+            label.innerHTML = `
+                <input type="radio" name="q_pg" value="${i}" ${userAnswers[currentIndex] === i ? "checked" : ""}>
+                <span><strong>${String.fromCharCode(65 + i)}.</strong> ${opt}</span>
+            `;
+            label.onclick = () => {
+                userAnswers[currentIndex] = i;
+                renderQuestion();
+            };
+            optContainer.appendChild(label);
+        });
+    } else if (q.type === "mcma") {
+        if (!Array.isArray(userAnswers[currentIndex])) userAnswers[currentIndex] = [];
+        q.options.forEach((opt, i) => {
+            const checked = userAnswers[currentIndex].includes(i);
+            const label = document.createElement("label");
+            label.className = `option-item ${checked ? "selected" : ""}`;
+            label.innerHTML = `
+                <input type="checkbox" value="${i}" ${checked ? "checked" : ""}>
+                <span><strong>${String.fromCharCode(65 + i)}.</strong> ${opt}</span>
+            `;
+            label.querySelector("input").onchange = (e) => {
+                let arr = userAnswers[currentIndex];
+                if (e.target.checked) {
+                    if (!arr.includes(i)) arr.push(i);
+                } else {
+                    arr = arr.filter(x => x !== i);
+                }
+                userAnswers[currentIndex] = arr.sort((a,b) => a-b);
+                renderQuestion();
+            };
+            optContainer.appendChild(label);
+        });
+    } else if (q.type === "kategori") {
+        if (!Array.isArray(userAnswers[currentIndex])) {
+            userAnswers[currentIndex] = new Array(q.statements.length).fill(null);
+        }
+        let html = `<table class="cat-table">
+            <thead>
+                <tr>
+                    <th>Pernyataan</th>
+                    ${q.categories.map(c => `<th>${c}</th>`).join("")}
+                </tr>
+            </thead>
+            <tbody>`;
+        q.statements.forEach((st, sIdx) => {
+            html += `<tr>
+                <td>${st.text}</td>
+                ${q.categories.map((_, cIdx) => `
+                    <td class="radio-cell">
+                        <input type="radio" name="cat_${sIdx}" value="${cIdx}"
+                        ${userAnswers[currentIndex][sIdx] === cIdx ? "checked" : ""}
+                        onchange="setCategoryAnswer(${sIdx}, ${cIdx})">
+                    </td>
+                `).join("")}
+            </tr>`;
+        });
+        html += `</tbody></table>`;
+        optContainer.innerHTML = html;
+    }
+
+    document.getElementById("prevBtn").disabled = currentIndex === 0;
+    const nextBtn = document.getElementById("nextBtn");
+    if (currentIndex === questions.length - 1) {
+        nextBtn.textContent = "Selesai & Kumpulkan";
+        nextBtn.onclick = confirmFinish;
+    } else {
+        nextBtn.textContent = "Selanjutnya \u2192";
+        nextBtn.onclick = () => changeQuestion(1);
+    }
+
+    updateGridStyles();
+}
+
+function setCategoryAnswer(sIdx, cIdx) {
+    userAnswers[currentIndex][sIdx] = cIdx;
+    updateGridStyles();
+}
+
+function changeQuestion(step) {
+    currentIndex = Math.max(0, Math.min(questions.length - 1, currentIndex + step));
+    renderQuestion();
+}
+
+function confirmFinish() {
+    const unanswered = questions.filter((_, i) => !isAnswered(i)).length;
+    const msg = unanswered > 0
+        ? `Masih ada ${unanswered} soal yang belum dijawab lengkap. Yakin ingin mengakhiri ujian?`
+        : "Apakah Anda yakin ingin mengakhiri ujian dan melihat skor?";
+    if (confirm(msg)) finishExam();
+}
+
+function finishExam() {
+    clearInterval(timerInterval);
+    document.getElementById("examScreen").classList.add("hidden");
+    document.getElementById("timerDisplay").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+
+    let correctCount = 0;
+    const reviewContainer = document.getElementById("reviewContainer");
+    reviewContainer.innerHTML = "";
+
+    questions.forEach((q, idx) => {
+        const uAns = userAnswers[idx];
+        let isRight = false;
+        let userText = "Tidak dijawab";
+        let keyText = "";
+
+        if (q.type === "pg") {
+            isRight = (uAns === q.answer);
+            userText = uAns !== null ? `${String.fromCharCode(65 + uAns)}. ${q.options[uAns]}` : "Kosong";
+            keyText = `${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}`;
+        } else if (q.type === "mcma") {
+            const sortedUser = Array.isArray(uAns) ? [...uAns].sort().join(",") : "";
+            const sortedKey = [...q.answer].sort().join(",");
+            isRight = (sortedUser === sortedKey);
+            userText = (Array.isArray(uAns) && uAns.length > 0)
+                ? uAns.map(i => `${String.fromCharCode(65 + i)}. ${q.options[i]}`).join(" | ")
+                : "Kosong";
+            keyText = q.answer.map(i => `${String.fromCharCode(65 + i)}. ${q.options[i]}`).join(" | ");
+        } else if (q.type === "kategori") {
+            isRight = Array.isArray(uAns) && q.statements.every((st, sIdx) => uAns[sIdx] === st.answer);
+            userText = Array.isArray(uAns)
+                ? q.statements.map((st, sIdx) => `(${sIdx + 1}) ${uAns[sIdx] !== null ? q.categories[uAns[sIdx]] : "Kosong"}`).join(", ")
+                : "Kosong";
+            keyText = q.statements.map((st, sIdx) => `(${sIdx + 1}) ${q.categories[st.answer]}`).join(", ");
+        }
+
+        if (isRight) correctCount++;
+
+        const div = document.createElement("div");
+        div.className = `review-item ${isRight ? "correct" : "wrong"}`;
+        div.innerHTML = `
+            <span class="status-badge ${isRight ? "correct" : "wrong"}">${isRight ? "BENAR" : "SALAH"}</span>
+            <p><strong>Soal ${idx + 1}:</strong> ${q.q}</p>
+            <p style="font-size:0.9rem; margin-top:0.4rem;"><strong>Jawaban Anda:</strong> ${userText}</p>
+            <p style="font-size:0.9rem; color: var(--success);"><strong>Kunci Jawaban:</strong> ${keyText}</p>
+            <div class="pembahasan-box"><strong>Pembahasan:</strong> ${q.exp}</div>
+        `;
+        reviewContainer.appendChild(div);
+    });
+
+    const finalScore = Math.round((correctCount / questions.length) * 100);
+    const wrongCount = questions.length - correctCount;
+    const statusText = finalScore >= 70 ? "TUNTAS" : "PERLU LATIHAN";
+
+    document.getElementById("studentSummary").textContent =
+        `${studentData.nama} | Lahir: ${studentData.tglLahir} | ${studentData.sekolah}`;
+    document.getElementById("finalScore").textContent = finalScore;
+    document.getElementById("totalCorrect").textContent = correctCount;
+    document.getElementById("totalWrong").textContent = wrongCount;
+    document.getElementById("statusKelulusan").textContent = statusText;
+    document.getElementById("statusKelulusan").style.color = finalScore >= 70 ? "var(--success)" : "var(--warning)";
+
+    // Kirim data otomatis ke Google Sheets
+    const saveStatusEl = document.getElementById("saveStatus");
+    fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            nama: studentData.nama,
+            tglLahir: studentData.tglLahir,
+            sekolah: studentData.sekolah,
+            benar: correctCount,
+            salah: wrongCount,
+            skor: finalScore,
+            status: statusText
+        })
+    })
+    .then(() => {
+        saveStatusEl.textContent = "Hasil berhasil dikirim ke Google Sheets!";
+        saveStatusEl.classList.add("success");
+    })
+    .catch(err => {
+        console.error("Gagal mengirim ke Sheets:", err);
+        saveStatusEl.textContent = "Gagal mengirim hasil otomatis. Pastikan perangkat terhubung internet.";
+        saveStatusEl.classList.add("error");
+    });
+}
+</script>
+
+</body>
+</html>
